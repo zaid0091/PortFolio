@@ -1,13 +1,13 @@
 /**
  * /api/chat — Vercel Serverless Function
  *
- * Proxies chat requests to Mistral API so the API key
+ * Proxies chat requests to the Groq API so the API key
  * never leaves the server. Includes rate limiting and
  * input validation.
  */
 
-const MISTRAL_API_URL = 'https://api.mistral.ai/v1/chat/completions';
-const MODEL = 'mistral-small-latest';
+const CHAT_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const MODEL = 'openai/gpt-oss-20b';
 const MAX_MESSAGES = 12; // system + 10 history + 1 user
 const MAX_MESSAGE_LENGTH = 2000;
 
@@ -92,9 +92,9 @@ export default async function handler(req, res) {
   }
 
   // Check server-side API key
-  const apiKey = process.env.MISTRAL_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
-    console.error('MISTRAL_API_KEY is not set in environment variables');
+    console.error('GROQ_API_KEY is not set in environment variables');
     return res.status(500).json({ error: 'AI service is not configured.' });
   }
 
@@ -106,9 +106,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: `Invalid request: ${reason}` });
   }
 
-  // Proxy to Mistral with streaming
+  // Proxy to Groq with streaming
   try {
-    const mistralRes = await fetch(MISTRAL_API_URL, {
+    const mistralRes = await fetch(CHAT_API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
