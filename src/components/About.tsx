@@ -111,34 +111,6 @@ export default function About() {
               shipped features end-to-end — from database design to deployment
               on AWS &amp; Vercel.
             </p>
-            <p
-              className="leading-[1.75]"
-              style={{ color: "var(--text-muted)" }}
-            >
-              Outside work I lead events for{" "}
-              <span
-                className="highlight-pink font-semibold"
-                style={{
-                  background: "#ff6b9d",
-                  padding: "1px 5px",
-                  color: "#000",
-                }}
-              >
-                CodeWithCurious Tech Club
-              </span>{" "}
-              and contribute to the{" "}
-              <span
-                className="highlight-green font-semibold"
-                style={{
-                  background: "#a8e6cf",
-                  padding: "1px 5px",
-                  color: "var(--text)",
-                }}
-              >
-                GDSC
-              </span>{" "}
-              committee — organising 10+ hackathons and workshops.
-            </p>
           </div>
 
           {/* Stats grid */}

@@ -31,6 +31,7 @@ export default function SmoothScroll() {
       wheelMultiplier: 1,      // Fine-tune wheel sensitivity for smooth feel
       touchMultiplier: 1.2,    // Touch momentum
     });
+    window.portfolioLenis = lenis;
 
     // High-performance RAF loop
     const raf = (time) => {
@@ -43,6 +44,7 @@ export default function SmoothScroll() {
     // Cleanup on unmount
     return () => {
       cancelAnimationFrame(animationFrameId);
+      if (window.portfolioLenis === lenis) delete window.portfolioLenis;
       lenis.destroy();
     };
   }, []);

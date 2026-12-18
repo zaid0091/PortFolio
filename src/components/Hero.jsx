@@ -107,7 +107,7 @@ export default function Hero() {
                 className={cls('reveal text-[1.1rem] font-mono mb-3', 'delay-1')}
                 style={{ color: 'var(--text-muted)' }}
               >
-                👋 Hey, I&apos;m
+                Hey, I&apos;m
               </p>
 
               <h1

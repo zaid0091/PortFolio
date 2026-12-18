@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect } from 'react';
 import { useInView } from '../hooks/useInView';
 
 function TimelineItem({ item, dateColor, index, visible }) {
@@ -29,9 +29,11 @@ function TimelineItem({ item, dateColor, index, visible }) {
           </span>
         </div>
 
-        <div className="text-[0.8rem] mb-3" style={{ color: 'var(--text-muted)' }}>
-          📍 {item.location}
-        </div>
+        {item.location && (
+          <div className="text-[0.8rem] mb-3" style={{ color: 'var(--text-muted)' }}>
+            {item.location}
+          </div>
+        )}
 
         <ul className="flex flex-col gap-[5px] mb-3">
           {item.bullets.map((b, j) => (
@@ -98,10 +100,22 @@ function TimelineSection({ title, items, dateColor, accentColor }) {
 export default function Experience() {
   const work = [
     {
+      title: 'Web Developer',
+      company: 'ZSoftHub',
+      date: '2025 – Present',
+      bullets: [
+        'Build and maintain responsive websites and web application features.',
+        'Create user-friendly page layouts and interactive experiences across devices.',
+        'Test and troubleshoot website issues to improve reliability and usability.',
+        'Collaborate with the team to deliver updates and maintain existing projects.',
+      ],
+      tags: ['Web Development', 'Responsive Design', 'Website Maintenance'],
+    },
+    {
       title: 'Software Developer Intern',
-      company: 'CodeWithCurious Tech Solutions',
-      date: 'Jun 2023 – Dec 2023',
-      location: 'Bhawalpur, Pakistan (Remote)',
+      company: 'CodeThinker',
+      date: 'Jun 2024 – Dec 2025',
+      location: 'Bhawalpur, Pakistan',
       bullets: [
         'Built and maintained full-stack web applications using Django, Django REST Framework, and React.',
         'Designed RESTful APIs consumed by React front-ends; wrote unit tests with pytest.',
@@ -109,31 +123,6 @@ export default function Experience() {
         'Collaborated with a cross-functional team via Git, daily stand-ups, and Agile sprints.',
       ],
       tags: ['Django', 'DRF', 'React', 'Python', 'AWS Lambda', 'Vercel', 'PostgreSQL'],
-    },
-  ];
-
-  const activities = [
-    {
-      title: 'Head of Events',
-      company: 'CodeWithCurious Tech Club — IUB',
-      date: '2024 – Present',
-      location: 'Bahawalpur, Pakistan',
-      bullets: [
-        'Organised and managed 10+ hackathons, coding competitions, and tech workshops.',
-        'Coordinated with speakers, sponsors, and 200+ student participants.',
-      ],
-      tags: ['Leadership', 'Event Management', 'Community'],
-    },
-    {
-      title: 'Committee Member',
-      company: 'Google Developer Student Club (GDSC) — IUB',
-      date: '2024 – Present',
-      location: 'Bahawalpur, Pakistan',
-      bullets: [
-        'Contributed to organising developer-focused events and learning sessions.',
-        'Helped onboard new members and promoted open-source culture on campus.',
-      ],
-      tags: ['Google', 'Open Source', 'Community'],
     },
   ];
 
@@ -145,8 +134,7 @@ export default function Experience() {
         <h2 ref={titleRef} className={`section-title reveal-zoom ${titleVisible ? 'is-visible' : ''}`}>
           Experience
         </h2>
-        <TimelineSection title="💼 Work Experience" items={work} dateColor="#66d9ef" accentColor="#66d9ef" />
-        <TimelineSection title="🎓 Activities & Leadership" items={activities} dateColor="#a8e6cf" accentColor="#a8e6cf" />
+        <TimelineSection title="Work Experience" items={work} dateColor="#66d9ef" accentColor="#66d9ef" />
       </div>
     </section>
   );

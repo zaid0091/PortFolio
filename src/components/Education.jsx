@@ -48,10 +48,10 @@ export default function Education() {
               2024 – 2028
             </span>
             <div className="text-[0.82rem] mb-1" style={{ color: 'var(--text-muted)' }}>
-              📍 Bahawalpur, Pakistan
+              Bahawalpur, Pakistan
             </div>
             <div className="text-[0.9rem] mt-2" style={{ color: 'var(--text-muted)' }}>
-              CGPA: <strong style={{ color: 'var(--text)' }}>3.24 / 4.0</strong>
+              CGPA: <strong style={{ color: 'var(--text)' }}>3.29 / 4.0</strong>
             </div>
 
             {/* Coursework */}
@@ -74,7 +74,7 @@ export default function Education() {
             className={`neo-card p-6 reveal-right ${certVisible ? 'is-visible' : ''}`}
           >
             <div className="text-[1rem] font-bold mb-4" style={{ color: 'var(--text)' }}>
-              🏆 Certifications &amp; Awards
+              Certifications &amp; Awards
             </div>
             {certs.map((c, i) => (
               <div key={i} className="flex items-start gap-3 mb-3 last:mb-0">
@@ -90,18 +90,6 @@ export default function Education() {
                 </div>
               </div>
             ))}
-            <div className="flex items-start gap-3 mt-3">
-              <span
-                className="mt-[2px] w-5 h-5 rounded flex items-center justify-center text-[0.7rem] font-bold shrink-0"
-                style={{ background: '#ff6b9d', border: '2px solid var(--border)', color: '#000' }}
-              >
-                🥇
-              </span>
-              <div>
-                <div className="text-[0.9rem] font-semibold" style={{ color: 'var(--text)' }}>Innovative Project Award</div>
-                <div className="text-[0.8rem]" style={{ color: 'var(--text-muted)' }}>University Tech Expo 2024</div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

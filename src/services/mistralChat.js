@@ -53,9 +53,6 @@ ${RESUME.education.map(e => `${e.degree} — ${e.school} (${e.date}, GPA: ${e.gp
 ## Skills
 ${skillsList}
 
-## Activities
-${RESUME.activities.map(a => `${a.title} at ${a.org} (${a.date})`).join('\n')}
-
 ## Certifications
 ${RESUME.certifications.map(c => `${c.name} — ${c.provider}`).join('\n')}
 

@@ -149,20 +149,6 @@ export default function ResumeModal({ onClose }) {
               </div>
             </div>
 
-            {/* Activities */}
-            <div className="rlp-section">
-              <h2 className="rlp-section-title">Activities & Leadership</h2>
-              {r.activities.map((a, i) => (
-                <div key={i} className="rlp-entry">
-                  <div className="rlp-entry-header">
-                    <span className="rlp-entry-primary">{a.title}</span>
-                    <span className="rlp-entry-date">{a.date}</span>
-                  </div>
-                  <div className="rlp-entry-sub">{a.org}</div>
-                </div>
-              ))}
-            </div>
-
             {/* Certifications */}
             <div className="rlp-section">
               <h2 className="rlp-section-title">Certifications</h2>

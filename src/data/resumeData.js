@@ -11,10 +11,21 @@ export const RESUME = {
 
   experience: [
     {
+      title: 'Web Developer',
+      company: 'ZSoftHub',
+      date: '2025 – Present',
+      bullets: [
+        'Build and maintain responsive websites and web application features.',
+        'Create user-friendly page layouts and interactive experiences across devices.',
+        'Test and troubleshoot website issues to improve reliability and usability.',
+        'Collaborate with the team to deliver updates and maintain existing projects.',
+      ],
+    },
+    {
       title: 'Software Developer Intern',
-      company: 'CodeWithCurious Tech Solutions',
-      date: 'Jun 2023 – Dec 2023',
-      location: 'Pune, India (Remote)',
+      company: 'CodeThinker',
+      date: 'Jun 2024 – Dec 2025',
+      location: 'Bhawalpur, Pakistan',
       bullets: [
         'Built and maintained full-stack web applications using Django, DRF, and React.',
         'Designed RESTful APIs consumed by React front-ends; wrote unit tests with pytest.',
@@ -29,7 +40,7 @@ export const RESUME = {
       degree: 'BS Software Engineering',
       school: 'Islamia University of Bahawalpur (IUB)',
       date: '2024 – 2028',
-      gpa: '3.24 / 4.0',
+      gpa: '3.29 / 4.0',
     },
   ],
 
@@ -40,19 +51,6 @@ export const RESUME = {
     'Cloud & Tools': ['Firebase', 'Vercel', 'AWS Lambda', 'Git / GitHub', 'Postman'],
     Databases: ['MySQL / SQLite', 'Firestore', 'Firebase Realtime DB'],
   },
-
-  activities: [
-    {
-      title: 'Head of Events',
-      org: 'CodeWithCurious Tech Club — IUB',
-      date: '2024 – Present',
-    },
-    {
-      title: 'Committee Member',
-      org: 'Google Developer Student Club (GDSC) — IUB',
-      date: '2024 – Present',
-    },
-  ],
 
   certifications: [
     { name: 'Java Programming Masterclass', provider: 'Udemy' },

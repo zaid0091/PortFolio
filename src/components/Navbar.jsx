@@ -1,21 +1,50 @@
 import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useMagnet } from '../hooks/useMagnet';
+
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#education', label: 'Education' },
+  { href: '#blog', label: 'Blog' },
+  { href: '#contact', label: 'Contact' },
+];
 
 export default function Navbar({ theme, toggleTheme }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
   const magBrandRef = useMagnet({ radius: 70, strength: 0.4 });
   const magThemeRef = useMagnet({ radius: 60, strength: 0.45 });
 
-  const links = [
-    { href: '#about', label: 'About' },
-    { href: '#experience', label: 'Experience' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#education', label: 'Education' },
-    { href: '#blog', label: 'Blog' },
-    { href: '#contact', label: 'Contact' },
-  ];
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+
+    const navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 64;
+    const lenis = window.portfolioLenis;
+    if (lenis) {
+      lenis.scrollTo(section, { offset: -navHeight });
+      return;
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const top = section.getBoundingClientRect().top + window.scrollY - navHeight;
+    window.scrollTo({ top, behavior: reducedMotion ? 'instant' : 'smooth' });
+  };
+
+  const handleSectionClick = (event, id) => {
+    event.preventDefault();
+    setOpen(false);
+    navigate({ pathname: '/', hash: `#${id}` });
+
+    if (location.pathname === '/') {
+      requestAnimationFrame(() => scrollToSection(id));
+    }
+  };
 
   useEffect(() => {
     const sectionIds = links.map(l => l.href.slice(1));
@@ -35,7 +64,16 @@ export default function Navbar({ theme, toggleTheme }) {
     });
 
     return () => observers.forEach(({ observer }) => observer.disconnect());
-  }, [links]);
+  }, []);
+
+  useEffect(() => {
+    if (location.pathname !== '/' || !location.hash) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    const firstFrame = requestAnimationFrame(() => {
+      requestAnimationFrame(() => scrollToSection(id));
+    });
+    return () => cancelAnimationFrame(firstFrame);
+  }, [location.pathname, location.hash]);
 
   return (
     <>
@@ -81,6 +119,7 @@ export default function Navbar({ theme, toggleTheme }) {
                         e.currentTarget.style.background = isActive ? '#ffd93d' : '';
                         e.currentTarget.style.borderColor = isActive ? 'var(--border)' : 'transparent';
                       }}
+                      onClick={event => handleSectionClick(event, id)}
                     >
                       {l.label}
                     </a>
@@ -164,7 +203,7 @@ export default function Navbar({ theme, toggleTheme }) {
                   }}
                   onMouseEnter={e => { e.currentTarget.style.background = '#ffd93d'; }}
                   onMouseLeave={e => { e.currentTarget.style.background = isActive ? '#ffd93d' : ''; }}
-                  onClick={() => setOpen(false)}
+                  onClick={event => handleSectionClick(event, id)}
                 >
                   {l.label}
                 </a>

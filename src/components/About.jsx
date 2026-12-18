@@ -33,10 +33,9 @@ function useCounter(target, duration = 1800, started = false) {
 
 export default function About() {
   const stats = [
-    { number: '3.24', label: 'CGPA / 4.0',          color: '#66d9ef' },
+    { number: '3.29', label: 'CGPA / 4.0',          color: '#66d9ef' },
     { number: '1',    label: 'Internship',            color: '#ff6b9d' },
-    { number: '2',    label: 'Projects Built',        color: '#a8e6cf' },
-    { number: '10',   label: 'Hackathons Organised',  color: '#ffd93d' },
+    { number: '5',    label: 'Projects Built',        color: '#a8e6cf' },
   ];
 
   // Suffixes stored separately so counter stays numeric
@@ -76,21 +75,10 @@ export default function About() {
             <p className="leading-[1.75] mb-4" style={{ color: 'var(--text-muted)' }}>
               During my internship at{' '}
               <span className="highlight-cyan font-semibold" style={{ background: '#66d9ef', padding: '1px 5px', color: 'var(--text)' }}>
-                CodeWithCurious Tech Solutions
+                CodeThinker
               </span>{' '}
               I worked on production-level Django &amp; React projects and shipped
               features end-to-end — from database design to deployment on AWS &amp; Vercel.
-            </p>
-            <p className="leading-[1.75]" style={{ color: 'var(--text-muted)' }}>
-              Outside work I lead events for{' '}
-              <span className="highlight-pink font-semibold" style={{ background: '#ff6b9d', padding: '1px 5px', color: '#000' }}>
-                CodeWithCurious Tech Club
-              </span>{' '}
-              and contribute to the{' '}
-              <span className="highlight-green font-semibold" style={{ background: '#a8e6cf', padding: '1px 5px', color: 'var(--text)' }}>
-                GDSC
-              </span>{' '}
-              committee — organising 10+ hackathons and workshops.
             </p>
           </div>
 
@@ -114,7 +102,6 @@ export default function About() {
           className={`neo-card p-6 mt-8 reveal ${graphVisible ? 'is-visible' : ''}`}
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-[1.1rem]">📊</span>
             <span className="font-bold text-[0.95rem]" style={{ color: 'var(--text)' }}>
               GitHub Activity
             </span>
