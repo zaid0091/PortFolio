@@ -71,7 +71,7 @@ export default function Education() {
           {/* Certifications */}
           <div
             ref={certRef}
-            className={`neo-card p-6 reveal-right ${certVisible ? 'is-visible' : ''}`}
+            className={`neo-card self-start p-6 reveal-right ${certVisible ? 'is-visible' : ''}`}
           >
             <div className="text-[1rem] font-bold mb-4" style={{ color: 'var(--text)' }}>
               Certifications &amp; Awards
